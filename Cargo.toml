@@ -1,0 +1,17 @@
+[package]
+name = "jonio-package-manager"
+version = "0.1.0"
+edition = "2021"
+description = "Un installer grafico per applicazioni Linux"
+repository = "https://github.com/jonioos/jonio-package-manager"
+readme = "README.md"
+
+[dependencies]
+eframe = { version = "0.27", default-features = false, features = ["default_fonts", "accesskit", "glow", "x11", "wayland"] }
+rfd = { version = "0.14", default-features = false, features = ["xdg-portal", "async-std"] }
+flate2 = "1"
+tar = "0.4"
+serde_json = "1"
+image = { version = "0.24", default-features = false, features = ["png", "jpeg"] }
+resvg = { version = "0.41", default-features = false, features = ["text"] }
+libloading = "0.8"

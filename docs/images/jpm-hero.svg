@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Jonio Package Manager</title>
+<desc id="hero-desc">Il cubo di Jonio e una rappresentazione dell'interfaccia di installazione.</desc>
+<defs>
+  <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10141d"/><stop offset=".54" stop-color="#191d2b"/><stop offset="1" stop-color="#101622"/></linearGradient>
+  <linearGradient id="hero-accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffb700"/><stop offset=".55" stop-color="#f04417"/><stop offset="1" stop-color="#7774d3"/></linearGradient>
+  <radialGradient id="hero-glow"><stop stop-color="#ec5322" stop-opacity=".19"/><stop offset="1" stop-color="#ec5322" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="460" rx="24" fill="url(#hero-bg)"/>
+<circle cx="190" cy="115" r="250" fill="url(#hero-glow)"/>
+<path d="M24 2H1176" stroke="url(#hero-accent)" stroke-width="4"/>
+<g opacity=".1" stroke="#9aa8ca"><path d="M0 90H590M0 180H590M0 270H590M0 360H590M80 0V460M160 0V460M240 0V460M320 0V460M400 0V460M480 0V460M560 0V460"/></g>
+<svg x="65" y="51" width="138" height="138" viewBox="120 120 1000 1000">
+  <title id="title">Cubo isometrico giallo, arancione e rosso</title>
+  <defs>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="620" y1="184" x2="620" y2="667">
+      <stop stop-color="#FFD51A"/><stop offset=".38" stop-color="#FFB700"/><stop offset=".72" stop-color="#FF9600"/><stop offset="1" stop-color="#FF7900"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="270" y1="442" x2="620" y2="1050">
+      <stop stop-color="#FF7200"/><stop offset=".35" stop-color="#F43B04"/><stop offset=".70" stop-color="#D9091B"/><stop offset="1" stop-color="#980017"/>
+    </linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="995" y1="425" x2="655" y2="1070">
+      <stop stop-color="#FF8300"/><stop offset=".35" stop-color="#FF4800"/><stop offset=".71" stop-color="#F20B19"/><stop offset="1" stop-color="#B8001B"/>
+    </linearGradient>
+    <linearGradient id="left-base" gradientUnits="userSpaceOnUse" x1="285" y1="819" x2="621" y2="1088">
+      <stop stop-color="#F50820"/><stop offset=".55" stop-color="#D90020"/><stop offset="1" stop-color="#910017"/>
+    </linearGradient>
+    <linearGradient id="right-base" gradientUnits="userSpaceOnUse" x1="960" y1="820" x2="621" y2="1088">
+      <stop stop-color="#FF1822"/><stop offset=".58" stop-color="#E60020"/><stop offset="1" stop-color="#AF0019"/>
+    </linearGradient>
+    <linearGradient id="top-depth" gradientUnits="userSpaceOnUse" x1="620" y1="254" x2="800" y2="510">
+      <stop stop-color="#CE7200"/><stop offset="1" stop-color="#E88B00"/>
+    </linearGradient>
+    <linearGradient id="side-depth" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="830">
+      <stop stop-color="#D63700"/><stop offset="1" stop-color="#B90916"/>
+    </linearGradient>
+    <linearGradient id="inner-base" gradientUnits="userSpaceOnUse" x1="0" y1="800" x2="0" y2="974">
+      <stop stop-color="#FF3929"/><stop offset="1" stop-color="#F72A35"/>
+    </linearGradient>
+  </defs>
+  <!-- Left and right side frames, with actual transparent apertures. -->
+  <path fill="url(#left)" fill-rule="evenodd" d="M228 423 622 664 622 1086 232 849 Q228 847 228 841Z M300 530 566 700 566 974 300 816Z"/>
+  <path fill="url(#right)" fill-rule="evenodd" d="M620 664 1015 423 1015 841 Q1015 847 1010 850 L620 1086Z M943 530 677 700 677 974 943 816Z"/>
+  <!-- Inner walls and lower rim facets. -->
+  <path fill="url(#side-depth)" d="M300 530 327 547 327 802 300 816Z M943 530 916 547 916 802 943 816Z"/>
+  <path fill="url(#inner-base)" d="M300 816 327 802 566 951 566 974Z M943 816 916 802 677 951 677 974Z"/>
+  <path fill="url(#left-base)" d="M228 845 300 816 566 974 621 1007 621 1086Z"/>
+  <path fill="url(#right-base)" d="M1015 845 943 816 677 974 621 1007 621 1086Z"/>
+  <!-- Continuous gold top frame with two open slots. -->
+  <path fill="url(#top)" fill-rule="evenodd" d="M228 423 Q228 419 234 415 L615 188 Q621 184 627 188 L1009 415 Q1015 419 1015 423 L621 667Z M340 430 449 365 720 532 621 604Z M510 322 621 256 896 437 796 498Z"/>
+  <!-- Recessed gold edges of both slots. -->
+  <path fill="url(#top-depth)" d="M340 430 449 365 720 532 704 542 449 385 357 440Z M510 322 621 256 896 437 880 447 621 278 528 333Z"/>
+</svg>
+<text x="68" y="238" fill="#f4f5fb" font-family="DejaVu Sans,Arial,sans-serif" font-size="40" font-weight="700">Jonio</text>
+<text x="68" y="285" fill="#f4f5fb" font-family="DejaVu Sans,Arial,sans-serif" font-size="40" font-weight="700">Package Manager</text>
+<text x="70" y="326" fill="#b6c0d0" font-family="DejaVu Sans,Arial,sans-serif" font-size="20">Le tue applicazioni, al loro posto.</text>
+<rect x="69" y="360" width="445" height="46" rx="10" fill="#232939" stroke="#444b61"/>
+<text x="88" y="389" fill="#fdb34d" font-family="DejaVu Sans Mono,monospace" font-size="15">DEB</text>
+<text x="146" y="389" fill="#c7cfdf" font-family="DejaVu Sans Mono,monospace" font-size="15">APPIMAGE  /  FLATPAK  /  TAR.GZ</text>
+<rect x="630" y="65" width="505" height="324" rx="19" fill="#05070b" opacity=".35"/>
+<rect x="622" y="56" width="505" height="324" rx="19" fill="#14171d" stroke="#474c5c" stroke-width="2"/>
+<rect x="622" y="56" width="505" height="37" rx="19" fill="#252a35"/>
+<path d="M622 77V93H1127V77" fill="#252a35"/>
+<circle cx="646" cy="74" r="4" fill="#f2786c"/><circle cx="660" cy="74" r="4" fill="#edc873"/><circle cx="674" cy="74" r="4" fill="#80cfa4"/>
+<text x="876" y="80" fill="#d5d9e3" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" text-anchor="middle">Jonio Package Manager</text>
+<rect x="687" y="136" width="104" height="104" rx="20" fill="#55568e" stroke="#898bd0" stroke-width="1.5"/>
+<g fill="none" stroke="#f1f1ff" stroke-width="4" stroke-linejoin="round"><path d="M739 160 715 173 739 187 763 173Z"/><path d="M715 173v29l24 14 24-14v-29M739 187v29"/></g>
+<text x="739" y="264" fill="#e6e8ed" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" text-anchor="middle">La tua app</text>
+<path d="M814 188h64m-12-10 12 10-12 10" fill="none" stroke="#d5d8e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg x="894" y="125" width="148" height="148" viewBox="0 0 256 256">
+<title>JonioOS — installation destination</title>
+<defs>
+  <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#596a85"/><stop offset="1" stop-color="#303d53"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#202e44"/><stop offset="1" stop-color="#101826"/>
+  </linearGradient>
+  <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#29374d"/><stop offset="1" stop-color="#596a85"/>
+  </linearGradient>
+</defs>
+<!-- Stand behind the display. -->
+<path d="M106 181h44l7 31h-58z" fill="url(#stand)" stroke="#718099" stroke-width="1.1" stroke-linejoin="round"/>
+<rect x="77" y="211" width="102" height="9" rx="3" fill="url(#frame)" stroke="#718099" stroke-width="1.1"/>
+<!-- Squared monitor chassis. -->
+<rect x="12" y="36" width="232" height="151" rx="8" fill="url(#frame)" stroke="#78879f" stroke-width="1.5"/>
+<rect x="19" y="43" width="218" height="131" rx="3.5" fill="url(#screen)" stroke="#111a28" stroke-width="1"/>
+<path d="M21 45h214" stroke="#a1b0c9" stroke-opacity=".16" stroke-linecap="round"/>
+<circle cx="128" cy="180.5" r="1.65" fill="#60a5fa"/>
+<!-- Official J geometry, with colors sampled from the supplied color logo. -->
+<g transform="translate(90.053 65.743) scale(.096)">
+<g transform="translate(-80.317794 -57.837428)">
+  <g transform="matrix(1.3333333 0 0 -1.3333333 0 793.70133)">
+    <path fill="#1f88e6" d="M 653.15945,-116.17721 H 426.33739 v 668.07515 h 226.82206 z"/>
+    <g transform="matrix(3.3489154 0 0 3.3489154 52.769261 -781.1479)">
+      <path transform="translate(179.2793 287.0871)" fill="#0c46a2" fill-opacity="0.54117647" d="m 0,0 c 0,-48.891 -39.634,-88.524 -88.524,-88.524 -48.891,0 -88.525,39.633 -88.525,88.524 z"/>
+    </g>
+  </g>
+</g>
+</g>
+</svg>
+<text x="968" y="280" fill="#e6e8ed" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" text-anchor="middle">Installa in jonioOS</text>
+<text x="875" y="337" fill="#9ba1b1" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" text-anchor="middle">Trascina per installare</text>
+</svg>

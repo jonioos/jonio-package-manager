@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>JonioOS — installation destination</title>
+<defs>
+  <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#596a85"/><stop offset="1" stop-color="#303d53"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#202e44"/><stop offset="1" stop-color="#101826"/>
+  </linearGradient>
+  <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#29374d"/><stop offset="1" stop-color="#596a85"/>
+  </linearGradient>
+</defs>
+<!-- Stand behind the display. -->
+<path d="M106 181h44l7 31h-58z" fill="url(#stand)" stroke="#718099" stroke-width="1.1" stroke-linejoin="round"/>
+<rect x="77" y="211" width="102" height="9" rx="3" fill="url(#frame)" stroke="#718099" stroke-width="1.1"/>
+<!-- Squared monitor chassis. -->
+<rect x="12" y="36" width="232" height="151" rx="8" fill="url(#frame)" stroke="#78879f" stroke-width="1.5"/>
+<rect x="19" y="43" width="218" height="131" rx="3.5" fill="url(#screen)" stroke="#111a28" stroke-width="1"/>
+<path d="M21 45h214" stroke="#a1b0c9" stroke-opacity=".16" stroke-linecap="round"/>
+<circle cx="128" cy="180.5" r="1.65" fill="#60a5fa"/>
+<!-- Official J geometry, with colors sampled from the supplied color logo. -->
+<g transform="translate(90.053 65.743) scale(.096)">
+<g transform="translate(-80.317794 -57.837428)">
+  <g transform="matrix(1.3333333 0 0 -1.3333333 0 793.70133)">
+    <path fill="#1f88e6" d="M 653.15945,-116.17721 H 426.33739 v 668.07515 h 226.82206 z"/>
+    <g transform="matrix(3.3489154 0 0 3.3489154 52.769261 -781.1479)">
+      <path transform="translate(179.2793 287.0871)" fill="#0c46a2" fill-opacity="0.54117647" d="m 0,0 c 0,-48.891 -39.634,-88.524 -88.524,-88.524 -48.891,0 -88.525,39.633 -88.525,88.524 z"/>
+    </g>
+  </g>
+</g>
+</g>
+</svg>

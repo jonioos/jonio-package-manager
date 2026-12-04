@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="120 120 1000 1000" role="img" aria-labelledby="title">
+  <title id="title">Cubo isometrico giallo, arancione e rosso</title>
+  <defs>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="620" y1="184" x2="620" y2="667">
+      <stop stop-color="#FFD51A"/><stop offset=".38" stop-color="#FFB700"/><stop offset=".72" stop-color="#FF9600"/><stop offset="1" stop-color="#FF7900"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="270" y1="442" x2="620" y2="1050">
+      <stop stop-color="#FF7200"/><stop offset=".35" stop-color="#F43B04"/><stop offset=".70" stop-color="#D9091B"/><stop offset="1" stop-color="#980017"/>
+    </linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="995" y1="425" x2="655" y2="1070">
+      <stop stop-color="#FF8300"/><stop offset=".35" stop-color="#FF4800"/><stop offset=".71" stop-color="#F20B19"/><stop offset="1" stop-color="#B8001B"/>
+    </linearGradient>
+    <linearGradient id="left-base" gradientUnits="userSpaceOnUse" x1="285" y1="819" x2="621" y2="1088">
+      <stop stop-color="#F50820"/><stop offset=".55" stop-color="#D90020"/><stop offset="1" stop-color="#910017"/>
+    </linearGradient>
+    <linearGradient id="right-base" gradientUnits="userSpaceOnUse" x1="960" y1="820" x2="621" y2="1088">
+      <stop stop-color="#FF1822"/><stop offset=".58" stop-color="#E60020"/><stop offset="1" stop-color="#AF0019"/>
+    </linearGradient>
+    <linearGradient id="top-depth" gradientUnits="userSpaceOnUse" x1="620" y1="254" x2="800" y2="510">
+      <stop stop-color="#CE7200"/><stop offset="1" stop-color="#E88B00"/>
+    </linearGradient>
+    <linearGradient id="side-depth" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="830">
+      <stop stop-color="#D63700"/><stop offset="1" stop-color="#B90916"/>
+    </linearGradient>
+    <linearGradient id="inner-base" gradientUnits="userSpaceOnUse" x1="0" y1="800" x2="0" y2="974">
+      <stop stop-color="#FF3929"/><stop offset="1" stop-color="#F72A35"/>
+    </linearGradient>
+  </defs>
+  <!-- Left and right side frames, with actual transparent apertures. -->
+  <path fill="url(#left)" fill-rule="evenodd" d="M228 423 622 664 622 1086 232 849 Q228 847 228 841Z M300 530 566 700 566 974 300 816Z"/>
+  <path fill="url(#right)" fill-rule="evenodd" d="M620 664 1015 423 1015 841 Q1015 847 1010 850 L620 1086Z M943 530 677 700 677 974 943 816Z"/>
+  <!-- Inner walls and lower rim facets. -->
+  <path fill="url(#side-depth)" d="M300 530 327 547 327 802 300 816Z M943 530 916 547 916 802 943 816Z"/>
+  <path fill="url(#inner-base)" d="M300 816 327 802 566 951 566 974Z M943 816 916 802 677 951 677 974Z"/>
+  <path fill="url(#left-base)" d="M228 845 300 816 566 974 621 1007 621 1086Z"/>
+  <path fill="url(#right-base)" d="M1015 845 943 816 677 974 621 1007 621 1086Z"/>
+  <!-- Continuous gold top frame with two open slots. -->
+  <path fill="url(#top)" fill-rule="evenodd" d="M228 423 Q228 419 234 415 L615 188 Q621 184 627 188 L1009 415 Q1015 419 1015 423 L621 667Z M340 430 449 365 720 532 621 604Z M510 322 621 256 896 437 796 498Z"/>
+  <!-- Recessed gold edges of both slots. -->
+  <path fill="url(#top-depth)" d="M340 430 449 365 720 532 704 542 449 385 357 440Z M510 322 621 256 896 437 880 447 621 278 528 333Z"/>
+</svg>

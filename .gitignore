@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+
+# Local editor and system files
+/.idea/
+/.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Local environment and logs
+.env
+.env.*
+*.log
