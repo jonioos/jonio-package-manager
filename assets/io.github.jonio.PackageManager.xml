@@ -5,4 +5,9 @@
     <glob pattern="*.AppImage"/>
     <glob pattern="*.appimage"/>
   </mime-type>
+  <mime-type type="application/x-jonio-run-installer">
+    <comment>Installatore Linux .run</comment>
+    <glob pattern="*.run"/>
+    <glob pattern="*.RUN"/>
+  </mime-type>
 </mime-info>

@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=Jonio Package Manager
-Comment=Installa pacchetti deb, AppImage, Flatpak e tar.gz
+Comment=Installa pacchetti deb, AppImage, Flatpak, tar.gz e .run
 Exec=jonio-package-manager %f
 Icon=io.github.jonio.PackageManager-cube-83a73413
 Terminal=false
 StartupWMClass=jonio-package-manager
 Categories=Settings;PackageManager;
-MimeType=application/vnd.appimage;application/x-appimage;application/x-compressed-tar;application/gzip;application/vnd.debian.binary-package;application/x-debian-package;application/vnd.flatpak;
+MimeType=application/vnd.appimage;application/x-appimage;application/x-compressed-tar;application/gzip;application/vnd.debian.binary-package;application/x-debian-package;application/vnd.flatpak;application/x-jonio-run-installer;

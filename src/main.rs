@@ -25,6 +25,7 @@ enum Kind {
     Tar,
     Deb,
     Flatpak,
+    Run,
 }
 #[derive(Clone)]
 enum LaunchTarget {
@@ -39,6 +40,7 @@ impl Kind {
             Self::Tar => "tar.gz",
             Self::Deb => "deb",
             Self::Flatpak => "Flatpak",
+            Self::Run => ".run",
         }
     }
     fn from_path(path: &Path) -> Option<Self> {
@@ -51,6 +53,8 @@ impl Kind {
             Some(Self::Deb)
         } else if name.ends_with(".flatpak") {
             Some(Self::Flatpak)
+        } else if name.ends_with(".run") {
+            Some(Self::Run)
         } else {
             None
         }
@@ -100,6 +104,8 @@ fn name(path: &Path) -> String {
         &s[..s.len() - 4]
     } else if l.ends_with(".flatpak") {
         &s[..s.len() - 8]
+    } else if l.ends_with(".run") {
+        &s[..s.len() - 4]
     } else {
         &s
     };
@@ -128,7 +134,7 @@ fn prepare(path: PathBuf, tx: &Sender<Event>) -> Result<Package, String> {
     let path = fs::canonicalize(path).map_err(|e| e.to_string())?;
     let mut n = name(&path);
     let kind =
-        Kind::from_path(&path).ok_or("Scegli un file .AppImage, .tar.gz, .deb o .flatpak")?;
+        Kind::from_path(&path).ok_or("Scegli un file .AppImage, .tar.gz, .deb, .flatpak o .run")?;
     if !path.is_file() {
         return Err("File non accessibile".into());
     }
@@ -144,6 +150,12 @@ fn prepare(path: PathBuf, tx: &Sender<Event>) -> Result<Package, String> {
         let mut icons = Vec::new();
         let mut flatpak = None;
         match kind {
+            Kind::Run => {
+                let dest = stage.join("installer.run");
+                fs::copy(&path, &dest).map_err(|e| e.to_string())?;
+                fs::set_permissions(&dest, fs::Permissions::from_mode(0o755))
+                    .map_err(|e| e.to_string())?;
+            }
             Kind::Flatpak => {
                 let info = flatpak_bundle::read(&path)?;
                 if let Some(icon) = &info.icon {
@@ -590,12 +602,90 @@ fn flatpak_install_command(path: &Path, system: bool) -> Command {
         .arg(path);
     command
 }
+// Use a waiting terminal so interactive installers retain stdin and JPM can track their exit.
+fn terminal_command() -> Result<(PathBuf, &'static [&'static str]), String> {
+    let choices: &[(&str, &[&str])] = &[
+        ("konsole", &["--nofork", "-e"]),
+        ("gnome-terminal", &["--wait", "--"]),
+        ("xfce4-terminal", &["--disable-server", "-x"]),
+        ("xterm", &["-e"]),
+        ("x-terminal-emulator", &["-e"]),
+    ];
+    let paths = env::var_os("PATH").unwrap_or_default();
+    for (name, args) in choices {
+        for dir in env::split_paths(&paths) {
+            let path = dir.join(name);
+            if fs::metadata(&path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+            {
+                return Ok((path, args));
+            }
+        }
+    }
+    Err("Nessun terminale compatibile trovato: installa Konsole, GNOME Terminal, XFCE Terminal o xterm.".into())
+}
+fn run_installer_command(
+    p: &Package,
+    system: bool,
+    terminal: &Path,
+    terminal_args: &[&str],
+) -> Command {
+    let mut command = Command::new(terminal);
+    command.args(terminal_args).args(["/bin/sh", "-c", "result=$1; shift; \"$@\"; code=$?; printf '%s\\n' \"$code\" > \"$result\"; exit \"$code\"", "jpm-run"])
+        .arg(p.stage.join("installer-status"));
+    if system {
+        command.arg("pkexec");
+    }
+    command.arg(p.stage.join("installer.run"));
+    if let Some(parent) = p.source.parent() {
+        command.current_dir(parent);
+    }
+    command
+}
+fn run_installer(
+    p: &Package,
+    system: bool,
+    terminal: &Path,
+    terminal_args: &[&str],
+    tx: &Sender<Event>,
+) -> Result<(), String> {
+    match fs::remove_file(p.stage.join("installer-status")) {
+        Ok(()) => {}
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+        Err(e) => {
+            return Err(format!(
+                "Impossibile preparare il risultato dell'installatore: {e}"
+            ))
+        }
+    }
+    let mut command = run_installer_command(p, system, terminal, terminal_args);
+    let _ = tx.send(Event::Log(
+        "Avvio dell'installatore .run in un terminale separato".into(),
+    ));
+    let status = command
+        .status()
+        .map_err(|e| format!("Impossibile aprire il terminale: {e}"))?;
+    let result = fs::read_to_string(p.stage.join("installer-status")).map_err(|_| format!("L'installatore è stato interrotto o il terminale si è chiuso senza comunicare il risultato ({status})."))?;
+    let code: i32 = result
+        .trim()
+        .parse()
+        .map_err(|_| "Risultato dell'installatore non valido".to_owned())?;
+    if code == 0 {
+        Ok(())
+    } else {
+        Err(format!("L'installatore è terminato con codice {code}"))
+    }
+}
 fn install(
     p: &Package,
     selected: usize,
     system: bool,
     tx: &Sender<Event>,
 ) -> Result<Option<LaunchTarget>, String> {
+    if p.kind == Kind::Run {
+        let (terminal, args) = terminal_command()?;
+        run_installer(p, system, &terminal, args, tx)?;
+        return Ok(None);
+    }
     if p.kind == Kind::Flatpak {
         let info = p
             .flatpak
@@ -958,7 +1048,7 @@ impl App {
             if let Some(p) = rfd::FileDialog::new()
                 .add_filter(
                     "Applicazioni",
-                    &["AppImage", "appimage", "gz", "deb", "flatpak"],
+                    &["AppImage", "appimage", "gz", "deb", "flatpak", "run", "RUN"],
                 )
                 .pick_file()
             {
@@ -1017,7 +1107,11 @@ impl eframe::App for App {
                         Ok(launch) => {
                             self.launch_target = launch;
                             self.finished_at = Some(now);
-                            self.status = "Installazione completata".into();
+                            self.status = if self.display_kind == Some(Kind::Run) {
+                                "Installatore terminato correttamente".into()
+                            } else {
+                                "Installazione completata".into()
+                            };
                             self.trace(&self.status);
                             self.show_details = false;
                         }
@@ -1151,7 +1245,7 @@ impl eframe::App for App {
                 .as_ref()
                 .and_then(|p| candidate_label(p, self.selected))
                 .or_else(|| self.display_kind.map(|kind| kind.label().to_owned()))
-                .unwrap_or_else(|| "AppImage · tar.gz · deb · Flatpak".into());
+                .unwrap_or_else(|| "AppImage · tar.gz · deb · Flatpak · run".into());
             let sub_pos = egui::pos2(
                 app_center.x,
                 app_rect.bottom() + if empty { 65. } else { 46. },
@@ -1351,7 +1445,9 @@ impl eframe::App for App {
                 let message = if self.show_details {
                     self.status.as_str()
                 } else if done {
-                    if self.launch_target.is_some() {
+                    if self.display_kind == Some(Kind::Run) {
+                        "Installatore terminato · Controlla il menu applicazioni"
+                    } else if self.launch_target.is_some() {
                         "Installazione completata · Fai doppio clic sull'app per aprirla"
                     } else {
                         "Installazione completata · Apri l'app dal menu applicazioni"
@@ -1364,6 +1460,13 @@ impl eframe::App for App {
                 } else {
                     Color32::from_gray(157)
                 }));
+                if self.pkg.as_ref().is_some_and(|p| p.kind == Kind::Run) {
+                    ui.label(
+                        RichText::new("Si apre l'installatore in un terminale")
+                            .size(12.)
+                            .color(Color32::from_gray(150)),
+                    );
+                }
                 if let Some(p) = &self.pkg {
                     if p.candidates.len() > 1 {
                         ui.label(
@@ -1533,12 +1636,72 @@ mod tests {
         }
     }
     #[test]
+    fn run_installer_tracks_success_failure_and_preserves_original_permissions() {
+        let root = env::temp_dir().join(format!(
+            "jpm run test {} {}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir(&root).unwrap();
+        let terminal = root.join("fake terminal");
+        fs::write(&terminal, "#!/bin/sh\nshift\nexec \"$@\"\n").unwrap();
+        fs::set_permissions(&terminal, fs::Permissions::from_mode(0o755)).unwrap();
+        let source = root.join("my installer.run");
+        fs::write(&source, "#!/bin/sh\nprintf done > result.txt\nexit 0\n").unwrap();
+        fs::set_permissions(&source, fs::Permissions::from_mode(0o644)).unwrap();
+        let (tx, _) = mpsc::channel();
+        let package = prepare(source.clone(), &tx).unwrap();
+        assert_eq!(package.kind.label(), ".run");
+        assert_eq!(
+            fs::metadata(&source).unwrap().permissions().mode() & 0o777,
+            0o644
+        );
+        assert!(run_installer(&package, false, &terminal, &["-e"], &tx).is_ok());
+        assert_eq!(fs::read_to_string(root.join("result.txt")).unwrap(), "done");
+        let command = run_installer_command(&package, true, &terminal, &["-e"]);
+        let args: Vec<_> = command.get_args().collect();
+        assert_eq!(args[args.len() - 2], std::ffi::OsStr::new("pkexec"));
+        fs::write(package.stage.join("installer.run"), "#!/bin/sh\nexit 17\n").unwrap();
+        let error = run_installer(&package, false, &terminal, &["-e"], &tx).unwrap_err();
+        assert!(error.contains("17"), "{error}");
+        fs::remove_dir_all(&package.stage).unwrap();
+        fs::remove_dir_all(&root).unwrap();
+    }
+    #[test]
+    fn run_installer_requires_exit_status_from_terminal() {
+        let root = env::temp_dir().join(format!(
+            "jpm-no-status-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir(&root).unwrap();
+        let (tx, _) = mpsc::channel();
+        let p = Package {
+            stage: root.clone(),
+            name: "test".into(),
+            candidates: Vec::new(),
+            icon: None,
+            kind: Kind::Run,
+            source: root.join("test.run"),
+            flatpak: None,
+        };
+        assert!(run_installer(&p, false, Path::new("/bin/true"), &[], &tx).is_err());
+        fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
     fn package_labels_match_the_actual_format() {
         for (filename, kind, expected) in [
             ("test.deb", Kind::Deb, "deb"),
             ("test.tar.gz", Kind::Tar, "tar.gz"),
             ("test.AppImage", Kind::AppImage, "AppImage"),
             ("test.flatpak", Kind::Flatpak, "Flatpak"),
+            ("test.run", Kind::Run, ".run"),
         ] {
             assert_eq!(
                 Kind::from_path(Path::new(filename)).unwrap().label(),

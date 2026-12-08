@@ -10,7 +10,7 @@
 
 </div>
 
-JPM è un wizard per installare e integrare applicazioni Linux. Apri un pacchetto, scegli l'eseguibile se necessario e trascina l'icona sul monitor: JPM esegue l'operazione e rende disponibile l'applicazione nel menu di sistema.
+JPM è un wizard per installare e integrare applicazioni Linux. Apri un pacchetto, scegli l'eseguibile se necessario e trascina l'icona sul monitor: JPM esegue l'operazione e, nei formati supportati, rende disponibile l'applicazione nel menu di sistema.
 
 <div align="center">
 
@@ -34,7 +34,7 @@ cd jonio-package-manager
 ./install.sh
 ```
 
-Lo script installa JPM in `~/.local`, registra il collegamento nel menu e imposta l'applicazione come predefinita per `.deb`, `.AppImage` e `.flatpak`. Le associazioni si possono cambiare dalle impostazioni del desktop. I `.tar.gz` rimangono disponibili tramite **Apri con**.
+Lo script installa JPM in `~/.local`, registra il collegamento nel menu e imposta l'applicazione come predefinita per `.deb`, `.AppImage` e `.flatpak`. Le associazioni si possono cambiare dalle impostazioni del desktop. I `.tar.gz` e i `.run` rimangono disponibili tramite **Apri con**.
 
 Per avviare JPM dal terminale e vedere il registro delle operazioni:
 
@@ -50,6 +50,7 @@ jpm -v ~/Scaricati/app.deb
 | **DEB** | Installa il pacchetto e le dipendenze disponibili tramite APT. | Distribuzione con APT, `pkexec` e agente polkit. |
 | **AppImage** | Copia il file, lo rende eseguibile e crea un collegamento nel menu. | Eventuali dipendenze richieste dall'AppImage, come FUSE. |
 | **Flatpak** | Installa un bundle `.flatpak` tramite Flatpak e ne riconosce l'icona quando disponibile. | `flatpak`, `libflatpak` e, se necessari, runtime e repository configurati. |
+| **.run** | Avvia l'installatore in un terminale interattivo, attendendone la conclusione. L'output appare nel terminale dell'installatore. | Un terminale compatibile (Konsole, GNOME Terminal, XFCE Terminal, xterm o `x-terminal-emulator`); `pkexec` per l'esecuzione amministrativa. |
 | **tar.gz** | Estrae un'applicazione già compilata e crea un collegamento all'eseguibile scelto. | Un'applicazione pronta all'uso contenuta nell'archivio. |
 
 Le AppImage e gli archivi possono essere installati per l'utente corrente o per tutti gli utenti. I bundle Flatpak possono essere installati per l'utente o a livello di sistema. Le operazioni di sistema richiedono l'autorizzazione amministrativa.
@@ -75,6 +76,7 @@ I test ordinari non installano applicazioni sul sistema. Alcuni test di integraz
 
 ## Limiti
 
+- I file `.run` sono installatori eseguibili: possono richiedere interazione nel terminale o aprire una propria finestra. JPM segnala il codice di uscita, ma non può sapere quali applicazioni o collegamenti l'installatore abbia creato. Usa solo file attendibili; l'opzione per tutti gli utenti esegue l'intero installatore con privilegi amministrativi.
 - Un `.tar.gz` non è un formato di installazione standard: JPM non compila sorgenti e non esegue script di installazione. Accetta file e directory regolari e collegamenti simbolici relativi che puntano all'interno dell'archivio; i file speciali sono rifiutati.
 - La scelta automatica dell'eseguibile può richiedere una verifica. I metadati JetBrains, compresi quelli di DataGrip, consentono di riconoscere automaticamente launcher e icona.
 - JPM non verifica l'architettura o tutte le dipendenze delle applicazioni. Un'AppImage può richiedere FUSE o librerie aggiuntive; un bundle Flatpak può richiedere un runtime esterno.

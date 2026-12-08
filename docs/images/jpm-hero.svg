@@ -56,7 +56,7 @@
 <text x="70" y="326" fill="#b6c0d0" font-family="DejaVu Sans,Arial,sans-serif" font-size="20">Le tue applicazioni, al loro posto.</text>
 <rect x="69" y="360" width="445" height="46" rx="10" fill="#232939" stroke="#444b61"/>
 <text x="88" y="389" fill="#fdb34d" font-family="DejaVu Sans Mono,monospace" font-size="15">DEB</text>
-<text x="146" y="389" fill="#c7cfdf" font-family="DejaVu Sans Mono,monospace" font-size="15">APPIMAGE  /  FLATPAK  /  TAR.GZ</text>
+<text x="146" y="389" fill="#c7cfdf" font-family="DejaVu Sans Mono,monospace" font-size="15">APPIMAGE / FLATPAK / TAR.GZ / .RUN</text>
 <rect x="630" y="65" width="505" height="324" rx="19" fill="#05070b" opacity=".35"/>
 <rect x="622" y="56" width="505" height="324" rx="19" fill="#14171d" stroke="#474c5c" stroke-width="2"/>
 <rect x="622" y="56" width="505" height="37" rx="19" fill="#252a35"/>
